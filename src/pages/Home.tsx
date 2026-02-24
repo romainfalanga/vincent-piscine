@@ -68,12 +68,12 @@ export const HomePage = () => (
       </div>
     </section>
 
-    {/* ── Bandeau offre de lancement ── */}
-    <div class="bg-gradient-to-r from-amber-500 to-orange-500 py-3 px-4">
+    {/* ── Bandeau offre présaison ── */}
+    <div class="bandeau-presaison py-3 px-4">
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 text-white text-sm text-center">
-        <span class="font-bold flex items-center gap-2 text-base"><i class="fas fa-gift"></i>Offre de lancement</span>
+        <span class="font-bold flex items-center gap-2 text-base"><i class="fas fa-sun"></i>Offre présaison</span>
         <span class="text-white/75">—</span>
-        <span>-15% sur le 1er contrat annuel pour les 20 premiers clients !</span>
+        <span>-15% sur votre 1er contrat annuel · Profitez-en avant le démarrage de la saison !</span>
         <button onclick="smoothNav('#contact')" class="bg-white text-orange-600 px-4 py-1 rounded-full font-bold hover:bg-orange-50 transition-colors flex-shrink-0">
           J'en profite →
         </button>
@@ -527,8 +527,8 @@ export const HomePage = () => (
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div class="bg-white rounded-2xl p-5 border-2 border-amber-400 shadow-sm">
               <div class="text-center py-3 bg-amber-50 rounded-xl mb-4">
-                <div class="text-4xl font-black text-amber-600">-15%</div>
-                <div class="text-gray-600 text-sm">Offre de lancement · 20 premiers clients</div>
+                <div class="promo-badge">-15%</div>
+                <div class="text-gray-600 text-sm mt-2">Offre présaison · Profitez-en avant le démarrage</div>
               </div>
               <div class="space-y-1.5 text-sm text-gray-600">
                 {[["Liberté","1 390€","1 181,50€"],["Sérénité","1 890€","1 606,50€"],["Tout Inclus","2 190€","1 861,50€"]].map(([n,o,nv])=>(
@@ -548,7 +548,7 @@ export const HomePage = () => (
                   <div class={`${r.bcolor} text-white font-black px-3 py-1.5 rounded-xl text-sm`}>{r.badge}</div>
                 </div>
               ))}
-              <div class="text-xs text-gray-400 text-center py-1">Réductions non cumulables (sauf lancement + anticipé)</div>
+              <div class="text-xs text-gray-400 text-center py-1">Réductions non cumulables (sauf offre présaison + paiement anticipé)</div>
             </div>
           </div>
         </div>
@@ -599,42 +599,6 @@ export const HomePage = () => (
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    {/* ══════════════════════════════════════════
-        #AVIS — Témoignages clients
-    ══════════════════════════════════════════ */}
-    <section id="avis" class="py-20 px-4 bg-gray-50">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-          <div class="reveal section-badge" style="background:#fefce8;color:#ca8a04"><i class="fas fa-star"></i>Avis clients</div>
-          <h2 class="reveal text-3xl md:text-4xl font-black text-gray-900 mb-4">
-            Ils nous font <span class="gradient-text">confiance</span>
-          </h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {[
-            {name:"Marie-Claire B.", city:"Bandol",         text:"Super service ! Vincent est ponctuel, professionnel et ma piscine est impeccable. Tarifs très corrects. Je recommande sans hésiter !"},
-            {name:"Pierre M.",       city:"Sanary-sur-Mer", text:"Enfin un pisciniste réactif ! Il répond rapidement et s'occupe de tout. La formule Sérénité est parfaite pour nous."},
-            {name:"Sophie & Luc T.", city:"Six-Fours",      text:"Résidence secondaire : la formule Vacances est exactement ce qu'il nous fallait. Piscine parfaite à chaque retour !"},
-          ].map(r=>(
-            <div class="card-hover reveal bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-              <div class="flex gap-1 mb-4">{[1,2,3,4,5].map(()=><i class="fas fa-star star text-base"></i>)}</div>
-              <p class="text-gray-600 italic leading-relaxed mb-5 text-sm">"{r.text}"</p>
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 bg-pool-100 rounded-full flex items-center justify-center">
-                  <i class="fas fa-user text-pool-500 text-sm"></i>
-                </div>
-                <div>
-                  <div class="font-bold text-gray-900 text-sm">{r.name}</div>
-                  <div class="text-xs text-gray-400">{r.city}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p class="text-center text-gray-400 text-xs mt-8">⭐ Avis mis à jour régulièrement avec vos retours</p>
       </div>
     </section>
 
@@ -802,7 +766,7 @@ export const HomePage = () => (
           <span><i class="fas fa-check text-green-400 mr-1"></i>Devis 100% gratuit</span>
           <span><i class="fas fa-check text-green-400 mr-1"></i>Sans engagement</span>
           <span><i class="fas fa-check text-green-400 mr-1"></i>Réponse sous 2h</span>
-          <span><i class="fas fa-check text-green-400 mr-1"></i>-15% offre lancement</span>
+          <span><i class="fas fa-check text-green-400 mr-1"></i>-15% offre présaison</span>
         </div>
       </div>
     </section>
