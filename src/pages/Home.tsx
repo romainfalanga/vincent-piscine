@@ -90,7 +90,7 @@ export const HomePage = () => (
         <div class="text-center mb-14">
           <div class="reveal section-badge"><i class="fas fa-thumbs-up"></i>Pourquoi nous choisir ?</div>
           <h2 class="reveal text-3xl md:text-4xl font-black text-gray-900 mb-4">
-            La différence qui fait la <span class="gradient-text">différence</span>
+            Votre piscine mérite <span class="gradient-text">mieux qu'un prestataire</span> anonyme
           </h2>
           <p class="reveal text-gray-500 max-w-xl mx-auto">Auto-entrepreneur local, je m'engage personnellement sur chaque piscine.</p>
         </div>
@@ -662,11 +662,9 @@ export const HomePage = () => (
                 </div>
               </div>
             </div>
-            <div class="p-4 bg-pool-50 rounded-2xl border border-pool-100 text-sm text-gray-600 space-y-2">
-              <div class="font-bold text-gray-900 flex items-center gap-2"><i class="fas fa-clock text-pool-400"></i>Horaires</div>
-              <div class="flex justify-between"><span>Lun – Ven</span><span class="font-semibold text-gray-800">8h – 19h</span></div>
-              <div class="flex justify-between"><span>Samedi</span><span class="font-semibold text-gray-800">9h – 18h</span></div>
-              <div class="flex justify-between"><span>Dimanche</span><span class="font-semibold text-orange-600 text-xs">Urgences haute saison</span></div>
+            <div class="p-4 bg-pool-50 rounded-2xl border border-pool-100 text-sm text-gray-600">
+              <div class="font-bold text-gray-900 flex items-center gap-2 mb-2"><i class="fas fa-bolt text-pool-400"></i>Réponse garantie</div>
+              <p class="text-gray-600 text-sm">Je vous réponds <strong class="text-pool-700">sous 2h</strong> en semaine et en haute saison également le week-end.</p>
             </div>
           </div>
 
