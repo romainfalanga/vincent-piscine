@@ -1,8 +1,6 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { HomePage } from './pages/Home'
-import { TarifsPage } from './pages/Tarifs'
-import { ContactPage } from './pages/Contact'
 import { Layout } from './components/Layout'
 
 const app = new Hono()
@@ -11,37 +9,37 @@ const app = new Hono()
 app.use('/api/*', cors())
 
 // ============================
-// PAGES
+// PAGE UNIQUE
 // ============================
 
 app.get('/', (c) => c.html(<HomePage />))
-app.get('/tarifs', (c) => c.html(<TarifsPage />))
-app.get('/contact', (c) => c.html(<ContactPage />))
 
-// Redirections des anciennes URLs
-app.get('/offres', (c) => c.redirect('/tarifs', 301))
-app.get('/faq', (c) => c.redirect('/contact', 301))
-app.get('/galerie', (c) => c.redirect('/', 301))
-app.get('/a-propos', (c) => c.redirect('/', 301))
+// Redirections 301 — toutes les anciennes URLs pointent vers la page d'accueil avec ancre
+app.get('/tarifs',              (c) => c.redirect('/#nos-tarifs', 301))
+app.get('/contact',             (c) => c.redirect('/#contact',    301))
+app.get('/offres',              (c) => c.redirect('/#nos-tarifs', 301))
+app.get('/faq',                 (c) => c.redirect('/#contact',    301))
+app.get('/galerie',             (c) => c.redirect('/',            301))
+app.get('/a-propos',            (c) => c.redirect('/',            301))
 
-// Mentions légales
+// Mentions légales & RGPD (pages autonomes hors single-page)
 app.get('/mentions-legales', (c) => c.html(
-  <Layout title="Mentions légales - Vincent Piscines" description="Mentions légales du site Vincent Piscines - Entretien piscine Bandol" currentPage="">
-    <section class="py-20 px-4 bg-white">
+  <Layout title="Mentions légales - Vincent Piscines" description="Mentions légales du site Vincent Piscines - Entretien piscine Bandol">
+    <section class="py-20 px-4 bg-white min-h-screen">
       <div class="max-w-3xl mx-auto">
         <h1 class="text-3xl font-black text-gray-900 mb-8">Mentions légales</h1>
         <div class="prose text-gray-600 space-y-6">
           <div>
             <h2 class="text-xl font-bold text-gray-900 mb-3">Éditeur du site</h2>
-            <p>Vincent [Nom de famille à compléter]<br />
-            Auto-entrepreneur — SIRET : [À compléter]<br />
-            Adresse : Bandol, Var (83)<br />
-            Téléphone : 06 XX XX XX XX<br />
+            <p>Vincent [Nom de famille à compléter]<br/>
+            Auto-entrepreneur — SIRET : [À compléter]<br/>
+            Adresse : Bandol, Var (83)<br/>
+            Téléphone : 06 XX XX XX XX<br/>
             Email : vincent@piscines-bandol.fr</p>
           </div>
           <div>
             <h2 class="text-xl font-bold text-gray-900 mb-3">Hébergement</h2>
-            <p>Site hébergé par Cloudflare, Inc.<br />
+            <p>Site hébergé par Cloudflare, Inc.<br/>
             101 Townsend St, San Francisco, CA 94107, USA</p>
           </div>
           <div>
@@ -57,10 +55,9 @@ app.get('/mentions-legales', (c) => c.html(
   </Layout>
 ))
 
-// Politique de confidentialité
 app.get('/politique-confidentialite', (c) => c.html(
-  <Layout title="Politique de confidentialité - Vincent Piscines" description="Politique de confidentialité RGPD - Vincent Piscines Bandol" currentPage="">
-    <section class="py-20 px-4 bg-white">
+  <Layout title="Politique de confidentialité - Vincent Piscines" description="Politique de confidentialité RGPD - Vincent Piscines Bandol">
+    <section class="py-20 px-4 bg-white min-h-screen">
       <div class="max-w-3xl mx-auto">
         <h1 class="text-3xl font-black text-gray-900 mb-8">Politique de confidentialité</h1>
         <div class="prose text-gray-600 space-y-6">
@@ -116,8 +113,8 @@ app.post('/api/contact', async (c) => {
 // ============================
 
 app.notFound((c) => c.html(
-  <Layout title="Page introuvable - Vincent Piscines" description="Page introuvable" currentPage="">
-    <section class="py-32 px-4 bg-white text-center">
+  <Layout title="Page introuvable - Vincent Piscines" description="Page introuvable">
+    <section class="py-32 px-4 bg-white text-center min-h-screen">
       <div class="max-w-xl mx-auto">
         <div class="text-8xl mb-6">🏊</div>
         <h1 class="text-6xl font-black text-gray-200 mb-4">404</h1>
@@ -127,7 +124,7 @@ app.notFound((c) => c.html(
           <a href="/" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg inline-flex items-center gap-2">
             <i class="fas fa-home"></i>Retour à l'accueil
           </a>
-          <a href="/contact" class="bg-gray-100 text-gray-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition-colors inline-flex items-center gap-2">
+          <a href="/#contact" class="bg-gray-100 text-gray-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition-colors inline-flex items-center gap-2">
             <i class="fas fa-envelope"></i>Nous contacter
           </a>
         </div>
