@@ -93,9 +93,23 @@ export const Layout: FC<LayoutProps> = ({
             box-shadow: 0 20px 40px rgba(0,0,0,0.12);
           }
           .hero-bg {
-            background: linear-gradient(135deg, rgba(7,89,133,0.88) 0%, rgba(14,165,233,0.75) 100%),
-              url('https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=1920&q=80') center/cover no-repeat;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1920&q=90') center 60%/cover no-repeat;
           }
+          .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+              to right,
+              rgba(7, 40, 80, 0.82) 0%,
+              rgba(3, 105, 161, 0.55) 55%,
+              rgba(0, 0, 0, 0.10) 100%
+            );
+            z-index: 0;
+          }
+          .hero-bg > * { position: relative; z-index: 1; }
+          .hero-content { position: relative; z-index: 2; }
           .mobile-menu { display: none; }
           .mobile-menu.open { display: block; }
           .hamburger-line {
@@ -198,11 +212,7 @@ export const Layout: FC<LayoutProps> = ({
               {/* Desktop nav */}
               <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
                 <a href="/" class={`nav-link ${currentPage === '/' ? 'active' : ''}`}>Accueil</a>
-                <a href="/offres" class={`nav-link ${currentPage === '/offres' ? 'active' : ''}`}>Nos offres</a>
-                <a href="/tarifs" class={`nav-link ${currentPage === '/tarifs' ? 'active' : ''}`}>Tarifs</a>
-                <a href="/galerie" class={`nav-link ${currentPage === '/galerie' ? 'active' : ''}`}>Galerie</a>
-                <a href="/faq" class={`nav-link ${currentPage === '/faq' ? 'active' : ''}`}>FAQ</a>
-                <a href="/a-propos" class={`nav-link ${currentPage === '/a-propos' ? 'active' : ''}`}>À propos</a>
+                <a href="/tarifs" class={`nav-link ${currentPage === '/tarifs' ? 'active' : ''}`}>Offres & Tarifs</a>
                 <a href="/contact" class="btn-primary text-white px-5 py-2.5 rounded-xl font-semibold text-sm ml-2">
                   <i class="fas fa-file-alt mr-2"></i>Devis gratuit
                 </a>
@@ -222,20 +232,8 @@ export const Layout: FC<LayoutProps> = ({
                 <a href="/" class="text-gray-700 font-medium py-2 px-3 rounded-lg hover:bg-pool-50 hover:text-pool-600 transition-colors">
                   <i class="fas fa-home mr-2 text-pool-500"></i>Accueil
                 </a>
-                <a href="/offres" class="text-gray-700 font-medium py-2 px-3 rounded-lg hover:bg-pool-50 hover:text-pool-600 transition-colors">
-                  <i class="fas fa-list-alt mr-2 text-pool-500"></i>Nos offres
-                </a>
                 <a href="/tarifs" class="text-gray-700 font-medium py-2 px-3 rounded-lg hover:bg-pool-50 hover:text-pool-600 transition-colors">
-                  <i class="fas fa-tag mr-2 text-pool-500"></i>Tarifs
-                </a>
-                <a href="/galerie" class="text-gray-700 font-medium py-2 px-3 rounded-lg hover:bg-pool-50 hover:text-pool-600 transition-colors">
-                  <i class="fas fa-images mr-2 text-pool-500"></i>Galerie
-                </a>
-                <a href="/faq" class="text-gray-700 font-medium py-2 px-3 rounded-lg hover:bg-pool-50 hover:text-pool-600 transition-colors">
-                  <i class="fas fa-question-circle mr-2 text-pool-500"></i>FAQ
-                </a>
-                <a href="/a-propos" class="text-gray-700 font-medium py-2 px-3 rounded-lg hover:bg-pool-50 hover:text-pool-600 transition-colors">
-                  <i class="fas fa-user mr-2 text-pool-500"></i>À propos
+                  <i class="fas fa-tag mr-2 text-pool-500"></i>Offres & Tarifs
                 </a>
                 <a href="/contact" class="btn-primary text-white px-5 py-3 rounded-xl font-semibold text-center mt-2">
                   <i class="fas fa-file-alt mr-2"></i>Devis gratuit en 24h
@@ -286,11 +284,7 @@ export const Layout: FC<LayoutProps> = ({
                 <h4 class="font-semibold text-white mb-4">Navigation</h4>
                 <ul class="space-y-2 text-sm">
                   <li><a href="/" class="hover:text-pool-400 transition-colors">Accueil</a></li>
-                  <li><a href="/offres" class="hover:text-pool-400 transition-colors">Nos offres</a></li>
-                  <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Tarifs</a></li>
-                  <li><a href="/galerie" class="hover:text-pool-400 transition-colors">Galerie</a></li>
-                  <li><a href="/faq" class="hover:text-pool-400 transition-colors">FAQ</a></li>
-                  <li><a href="/a-propos" class="hover:text-pool-400 transition-colors">À propos</a></li>
+                  <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Offres & Tarifs</a></li>
                   <li><a href="/contact" class="hover:text-pool-400 transition-colors">Contact</a></li>
                 </ul>
               </div>
@@ -299,10 +293,10 @@ export const Layout: FC<LayoutProps> = ({
               <div>
                 <h4 class="font-semibold text-white mb-4">Nos services</h4>
                 <ul class="space-y-2 text-sm">
-                  <li><a href="/offres" class="hover:text-pool-400 transition-colors">Formule Tout Inclus</a></li>
-                  <li><a href="/offres" class="hover:text-pool-400 transition-colors">Formule Sérénité</a></li>
-                  <li><a href="/offres" class="hover:text-pool-400 transition-colors">Formule Liberté</a></li>
-                  <li><a href="/offres" class="hover:text-pool-400 transition-colors">Formule Vacances</a></li>
+                  <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Formule Tout Inclus</a></li>
+                  <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Formule Sérénité</a></li>
+                  <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Formule Liberté</a></li>
+                  <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Formule Vacances</a></li>
                   <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Remise en service</a></li>
                   <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Hivernage</a></li>
                   <li><a href="/tarifs" class="hover:text-pool-400 transition-colors">Dépannage urgence</a></li>

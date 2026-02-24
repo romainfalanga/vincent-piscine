@@ -7,75 +7,65 @@ export const HomePage = () => (
     currentPage="/"
   >
     {/* ===== HERO ===== */}
-    <section class="hero-bg min-h-screen flex items-center relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-pool-900/20"></div>
-      
-      {/* Animated wave */}
-      <div class="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" style="display:block">
-          <path fill="white" fill-opacity="1" d="M0,40L48,45C96,50,192,60,288,58C384,56,480,42,576,38C672,34,768,40,864,45C960,50,1056,54,1152,50C1248,46,1344,34,1392,28L1440,22L1440,80L1392,80C1344,80,1248,80,1152,80C1056,80,960,80,864,80C768,80,672,80,576,80C480,80,384,80,288,80C192,80,96,80,48,80L0,80Z"></path>
+    <section class="hero-bg min-h-[92vh] flex items-center relative overflow-hidden">
+
+      {/* Vague blanche en bas */}
+      <div class="absolute bottom-0 left-0 right-0 z-10">
+        <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" style="display:block">
+          <path fill="white" d="M0,60L60,55C120,50,240,40,360,38C480,36,600,42,720,46C840,50,960,52,1080,48C1200,44,1320,36,1380,32L1440,28L1440,90L0,90Z"/>
         </svg>
       </div>
 
-      <div class="max-w-6xl mx-auto px-4 py-20 relative z-10">
-        <div class="max-w-3xl">
-          {/* Badge */}
-          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <i class="fas fa-map-marker-alt text-pool-300"></i>
+      {/* Contenu hero — aligné à gauche, laisse la photo respirer à droite */}
+      <div class="hero-content max-w-6xl mx-auto px-6 py-28 w-full">
+        <div class="max-w-xl">
+
+          {/* Badge localisation */}
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white px-4 py-2 rounded-full text-sm font-medium mb-8 shadow-lg">
+            <i class="fas fa-map-marker-alt" style="color:#7dd3fc"></i>
             <span>Bandol · Sanary · Six-Fours · Le Beausset</span>
           </div>
 
-          <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6">
-            Entretien piscine<br/>
-            <span class="text-pool-300">à Bandol</span>
+          <h1 class="text-4xl md:text-[3.5rem] font-black text-white leading-[1.1] mb-5 drop-shadow-md">
+            Entretien<br/>
+            <span style="color:#7dd3fc">piscine</span><br/>
+            à Bandol
           </h1>
-          
-          <p class="text-xl md:text-2xl text-white font-semibold mb-3">
+
+          <p class="text-xl font-semibold text-white mb-3 drop-shadow-sm">
             Votre piscine nickel, on s'occupe de tout !
           </p>
-          
-          <p class="text-white/90 text-lg mb-8 max-w-xl">
-            Spécialiste local · Tarifs transparents · Réponse sous 2h · Disponible 7j/7
+
+          <p class="text-white/85 text-base mb-10 leading-relaxed">
+            Pisciniste local indépendant · Tarifs affichés · Réponse sous 2h · 7j/7 en saison
           </p>
 
-          <div class="flex flex-col sm:flex-row gap-4 mb-10">
-            <a href="/contact" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg text-center flex items-center justify-center gap-2">
+          <div class="flex flex-col sm:flex-row gap-4 mb-12">
+            <a href="/contact" class="btn-primary text-white px-8 py-4 rounded-2xl font-bold text-base text-center flex items-center justify-center gap-2 shadow-xl">
               <i class="fas fa-file-alt"></i>
               Devis gratuit en 24h
             </a>
-            <a href="/tarifs" class="btn-secondary text-white px-8 py-4 rounded-xl font-bold text-lg text-center flex items-center justify-center gap-2">
+            <a href="/tarifs" class="btn-secondary text-white px-8 py-4 rounded-2xl font-bold text-base text-center flex items-center justify-center gap-2">
               <i class="fas fa-tag"></i>
               Voir nos tarifs
             </a>
           </div>
 
-          {/* Stats */}
-          <div class="flex flex-wrap gap-6">
-            <div class="flex items-center gap-2 text-white">
-              <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <i class="fas fa-check text-pool-300"></i>
+          {/* Badges de confiance */}
+          <div class="flex flex-wrap gap-3">
+            {[
+              { icon: "fas fa-check-circle", label: "Devis gratuit", color: "#7dd3fc" },
+              { icon: "fas fa-clock", label: "Réponse sous 2h", color: "#7dd3fc" },
+              { icon: "fas fa-shield-alt", label: "RC Pro assurée", color: "#7dd3fc" },
+              { icon: "fas fa-star", label: "Tarifs transparents", color: "#fbbf24" },
+            ].map(b => (
+              <div class="flex items-center gap-2 bg-black/20 backdrop-blur-sm text-white text-sm px-3 py-1.5 rounded-full border border-white/15">
+                <i class={b.icon} style={`color:${b.color};font-size:12px`}></i>
+                <span>{b.label}</span>
               </div>
-              <span class="font-semibold">Devis gratuit</span>
-            </div>
-            <div class="flex items-center gap-2 text-white">
-              <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <i class="fas fa-clock text-pool-300"></i>
-              </div>
-              <span class="font-semibold">Réponse sous 2h</span>
-            </div>
-            <div class="flex items-center gap-2 text-white">
-              <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <i class="fas fa-shield-alt text-pool-300"></i>
-              </div>
-              <span class="font-semibold">RC Pro assurée</span>
-            </div>
-            <div class="flex items-center gap-2 text-white">
-              <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <i class="fas fa-star text-yellow-400"></i>
-              </div>
-              <span class="font-semibold">Tarifs transparents</span>
-            </div>
+            ))}
           </div>
+
         </div>
       </div>
     </section>
@@ -184,7 +174,7 @@ export const HomePage = () => (
               </div>
               <div class="bg-white p-4 text-center">
                 <div class="text-pool-600 font-semibold text-sm mb-3">{offer.visits}</div>
-                <a href="/offres" class="block bg-gray-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-pool-600 transition-colors">
+                <a href="/tarifs" class="block bg-gray-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-pool-600 transition-colors">
                   Voir détails →
                 </a>
               </div>
@@ -193,7 +183,7 @@ export const HomePage = () => (
         </div>
 
         <div class="text-center mt-10">
-          <a href="/offres" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg inline-flex items-center gap-2">
+          <a href="/tarifs" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg inline-flex items-center gap-2">
             <i class="fas fa-arrow-right"></i>
             Voir toutes nos formules en détail
           </a>
